@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的个人网站</title>
+    <style>
+        :root {
+            --primary-color: #4a6fa5;
+            --secondary-color: #166088;
+            --accent-color: #4fc3f7;
+            --text-color: #333;
+            --light-bg: #f8f9fa;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            color: var(--text-color);
+            line-height: 1.6;
+            background-color: var(--light-bg);
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+        
+            .hero {
+                height: 80vh;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                text-align: center;
+                background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1499750310107-5f8bf8a7c944?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+                color: white;
+                padding: 0 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+                margin-bottom: 1rem;
+                text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+                max-width: 600px;
+                margin-bottom: 2rem;
+            }
+            
+            .btn {
+                display: inline-block;
+                background: var(--accent-color);
+                color: var(--text-color);
+                padding: 0.8rem 2rem;
+                border: none;
+                border-radius: 5px;
+                text-decoration: none;
+                font-weight: bold;
+                transition: all 0.3s ease;
+                cursor: pointer;
+            }
+            
+            .btn:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            }
+            
+            .about {
+                padding: 6rem 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            .about h2 {
+                text-align: center;
+                font-size: 2.5rem;
+                margin-bottom: 3rem;
+                color: var(--secondary-color);
+            }
+            
+            .about-content {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 3rem;
+                align-items: center;
+            }
+            
+            .about-img {
+                width: 100%;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            
+            .projects {
+                padding: 6rem 2rem;
+                background-color: white;
+            }
+            
+            .projects h2 {
+                text-align: center;
+                font-size: 2.5rem;
+                margin-bottom: 3rem;
+                color: var(--secondary-color);
+            }
+            
+            .projects-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+                gap: 2rem;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+            
+            .project-card {
+                background: var(--light-bg);
+                border-radius: 10px;
+                overflow: hidden;
+                transition: transform 0.3s;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            }
+            
+            .project-card:hover {
+                transform: translateY(-5px);
+            }
+            
+            .project-img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+            }
+            
+            .project-info {
+                padding: 1.5rem;
+            }
+            
+            .project-info h3 {
+                margin-bottom: 0.5rem;
+            }
+            
+            .contact {
+                padding: 6rem 2rem;
+                background-color: var(--primary-color);
+                color: white;
+                text-align: center;
+            }
+            
+            .contact h2 {
+                font-size: 2.5rem;
+                margin-bottom: 3rem;
+            }
+            
+            .contact-info {
+                max-width: 600px;
+                margin: 0 auto 3rem;
+            }
+            
+            .social-links {
+                display: flex;
+                justify-content: center;
+                gap: 2rem;
+                margin-top: 2rem;
+            }
+            
+            .social-links a {
+                color: white;
+                font-size: 1.5rem;
+                transition: color 0.3s;
+            }
+            
+            .social-links a:hover {
+                color: var(--accent-color);
+            }
+            
+            footer {
+                background-color: var(--secondary-color);
+                color: white;
+                text-align: center;
+                padding: 1.5rem;
+            }
+            
+            @media (max-width: 768px) {
+                .about-content {
+                    grid-template-columns: 1fr;
+                }
+                
+                .nav-links {
+                    display: none;
+                }
+                
+                .hero h1 {
+                    font-size: 2rem;
+                }
+                
+                .projects-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <header>
+            <nav>
+                <div class="logo">我的名字</div>
+                <ul class="nav-links">
+                    <li><a href="#about">关于我</a></li>
+                    <li><a href="#projects">项目</a></li>
+                    <li><a href="#contact">联系</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <section class="hero">
+            <h1>你好，我是<span class="highlight">[你的名字]</span></h1>
+            <p>[你的简短介绍或标语]</p>
+            <a href="#about" class="btn">了解更多</a>
+        </section>
+        
+        <section id="about" class="about">
+            <h2>关于我</h2>
+            <div class="about-content">
+                <div>
+                    <img src="https://via.placeholder.com/500x500" alt="个人照片" class="about-img">
+                </div>
+                <div>
+                    <h3>[你的职业/身份]</h3>
+                    <p>[详细介绍你的背景、经历和专业技能]</p>
+                    <p>[你的兴趣爱好或个人特点]</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="projects" class="projects">
+            <h2>我的项目</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/600x400" alt="项目1" class="project-img">
+                    <div class="project-info">
+                        <h3>项目1</h3>
+                        <p>项目简介和技术栈</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/600x400" alt="项目2" class="project-img">
+                    <div class="project-info">
+                        <h3>项目2</h3>
+                        <p>项目简介和技术栈</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/600x400" alt="项目3" class="project-img">
+                    <div class="project-info">
+                        <h3>项目3</h3>
+                        <p>项目简介和技术栈</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="contact" class="contact">
+            <h2>联系我</h2>
+            <div class="contact-info">
+                <p>如有任何问题或合作机会，欢迎随时联系</p>
+                <p>邮箱：your.email@example.com</p>
+                <p>电话：+86-123-4567-8910</p>
+                
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <a href="mailto:your.email@example.com" class="btn">发送邮件</a>
+        </section>
+        
+        <footer>
+            <p>&copy; 2026 我的个人网站. 保留所有权利.</p>
+        </footer>
+    </body>
